@@ -19,7 +19,7 @@ The hyperparameters to be optimized are the following:
 * if modeltype=CNN:
  * number of Conv layers
  * for each Conv layer: number of filters
- * number of hidden nodes for each dense layer
+ * number of hidden nodes for the hidden Dense layer
 * if modeltype=DeepConvLSTM:
  * number of Conv layers
  * for each Conv layer: number of filters
@@ -27,20 +27,20 @@ The hyperparameters to be optimized are the following:
  * for each LSTM layer: number of hidden nodes
 
 
-You have the possibility to influence the behavior of the function with the arguments that you give to it. These are the options:
+You have the possibility to influence the behavior of the function with the arguments that you give to it. These are the options (see also the documentation of `modelgen.generate_models`):
 * **number_of_models**: the number of models that should be generated and tested
 * **nr_epochs**: The models are tested after only a small number of epochs, to limit the time. Setting this number higher will give a better estimate of the performance of the model, but it will take longer
 * **model_type** Specifies which type of model ('CNN' or 'DeepConvLSTM') to generate. With default value None it will generate both CNN and DeepConvLSTM models. 
 * Ranges for all of the hyperparameters: The hyperparameters (as described above) are sampled from a uniform or log-uniform distribution. The boundaries of these distributions can be set, and are defined by the following arguments:
  * **low_lr** and **high_lr**: learning rate will be sampled from a log-uniform distribution between `10**(-low_lr)` and `10**(-high_lr)`
  * **low_reg** and **high_reg**: regularization rate will be sampled from a log-uniform distribution between `10**(-low_reg)` and `10**(-high_reg)`
- * **min_layers** and **max_layers**: range for number of Conv layers in CNN model
- * **min_filters** and **max_filters**: range for number of filters per Conv layer in CNN model
- * **min_fc_nodes** and **max_fc_nodes**: range for number of hidden nodes per Dense layer in CNN model
- * **min_conv_layers** and **max_conv_layers**: range for number of Conv layers in DeepConvLSTM model
- * **min_conv_filters** and **max_conv_filters**: range for number of filters per Conv layer in DeepConvLSTM model
- * **min_lstm_layers** and **max_lstm_layers**: range for number of Conv layers in DeepConvLSTM model
- * **min_lstm_dims** and **max_lstm_dims**: range for number of hidden nodes per LSTM layer in DeepConvLSTM model
+ * **cnn_min_layers** and **cnn_max_layers**: range for number of Conv layers in CNN model
+ * **cnn_min_filters** and **cnn_max_filters**: range for number of filters per Conv layer in CNN model
+ * **cnn_min_fc_nodes** and **cnn_max_fc_nodes**: range for number of hidden nodes per Dense layer in CNN model
+ * **deepconvlstm_min_conv_layers** and **deepconvlstm_max_conv_layers**: range for number of Conv layers in DeepConvLSTM model
+ * **deepconvlstm_min_conv_filters** and **deepconvlstm_max_conv_filters**: range for number of filters per Conv layer in DeepConvLSTM model
+ * **deepconvlstm_min_lstm_layers** and **deepconvlstm_max_lstm_layers**: range for number of Conv layers in DeepConvLSTM model
+ * **deepconvlstm_min_lstm_dims** and **deepconvlstm_max_lstm_dims**: range for number of hidden nodes per LSTM layer in DeepConvLSTM model
 
 
 ## FAQ
