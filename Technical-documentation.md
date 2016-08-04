@@ -20,11 +20,11 @@ If you are interested in the different optimization methods, we recommend the fo
 There are two types of architectures that are available in mcfly: _CNN_ and _DeepConvLSTM_. The first layer in both architectures is a Batchnorm layer (not shown below), so that the user doesn't have to normalize the data during data preparation.
 
 ### CNN
-The model type _CNN_ is a 'regular' Convolutional Neural Network, with N convolutional layers with Relu activation and 2 dense layers. So the architecture looks like:
+The model type _CNN_ is a 'regular' Convolutional Neural Network, with N convolutional layers with Relu activation and one hidden dense layer. So the architecture looks like:
 
 `[Conv - Relu]*N  - Dense - Relu - Dense - Relu - Softmax`
  
-The number of Conv layers, as well as the number of filters in each Conv layer and the number of neurons in the dense layers are hyperparameters of this model.
+The number of Conv layers, as well as the number of filters in each Conv layer and the number of neurons in the hidden Dense layer are hyperparameters of this model.
 We decided not to add Pool layers because reducing the spatial size of the sequence is usually not necessary if you have enough convolutional layers.
 
 ### DeepConvLSTM
