@@ -4,7 +4,7 @@ This page describes the technical implementation of mcfly and the choices that h
 Mcfly performs a random search over the hyper parameter space (see the section in the user manual about which hyperparameters are tuned).
 We chose to implement random search, because it's simple and fairly effective.
 We considered some alternatives:
-* Bayesian optimization with Gaussian processes, such as [spearmint](https://github.com/HIPS/Spearmint): are not usable for a mix of discrete (e.g. number of layers) and continious hyperparameters
+* Bayesian optimization with Gaussian processes, such as [spearmint](https://github.com/HIPS/Spearmint): is not usable for a mix of discrete (e.g. number of layers) and continious hyperparameters
 * Tree of Parzen Estimator (TPE, implemented in [hyperopt](http://hyperopt.github.io/hyperopt/) ) is a Bayesian optimization method that can be used for discrete and conditional hyperparameters. Unfortunately, hyperopt is not actively maintained and the latest release is not python 3 compatible. (NB: the package [hyperas](https://github.com/maxpumperla/hyperas) provides a wrapper around hyperopt, specifically for Keras)
 * [SMAC](http://www.cs.ubc.ca/labs/beta/Projects/SMAC/) is a hyperparameter optimization method that uses Random Forests to sample the new distribution. We don't use SMAC because the python package depends on a Java program (for which we can't find the source code).
 
@@ -41,11 +41,11 @@ Note that in the paper of Ordóñez et al, the specific architecture has 4 Conv 
 ## Other choices
 We have made the following choices for all models:
 * We use LeCun Uniform weight initialization ([LeCun 1998](http://yann.lecun.com/exdb/publis/pdf/lecun-98b.pdf))
-* We use L2 loss on all convolutional and dense layers
+* We use L2 regularization on all convolutional and dense layers
 * We use categorical cross-entropy loss
 * We output accuracy and take this as a measure to choose the best performing model
 
 ## Comparison with non-deep models
-To check the value of the data, a 1-Nearest Neighbors model is applied as a benchmark for the deep learning model. We chose 1-NN because it's a very simple, hyperparameter-free model that often works quite well on time series data. The test-time performance of 1-NN scales linear with the size of the training set, but we perform this check only on a subset of the training data so this should not be too much of a problem.
+To check the value of the data, a 1-Nearest Neighbors model is applied as a benchmark for the deep learning model. We chose 1-NN because it's a very simple, hyperparameter-free model that often works quite well on time series data. For large train sets, 1-NN can be quite slow: the test-time performance scales linear with the size of the training set. However, we perform the check only on a small subset of the training data.
 The related Dynamic Time Warping (DTW) algorithm has a better track record for classifying time series, but we decided not to use it because it's too slow (it scales quadratically with the length of the time series).
 
