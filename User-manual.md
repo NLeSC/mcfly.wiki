@@ -1,18 +1,18 @@
-On this page, we describe what you should know when you use mcfly. This manual should be understandable without too much knowledge of deep learning, although you should be familiar with the concepts of hidden layers, convolutional layers and recurrent layers. However, if mcfly doesn't give you a satisfactory model and you want to debug the models, a deep knowledge of deep learning really helps.
+On this page, we describe what you should know when you use mcfly. This manual should be understandable without too much knowledge of deep learning, although it expects familiarity with the concepts of dense hidden layers, convolutional layers and recurrent layers. However, if mcfly doesn't give you a satisfactory model, a deeper knowledge of deep learning really helps in debugging the models.
 
 Some recommended reading to make you familiar with deep learning:
 <TODO>
 http://scarlet.stanford.edu/teach/index.php/An_Introduction_to_Convolutional_Neural_Networks
 
 
-# FindBestArchitecture
-The function `find_best_architecture` generates a a variety of architectures and hyperparameters, and returns the best performing model. There is two types of architectures that it will try out (for more information, see the Technical documentation):
+# The function findBestArchitecture
+The function `find_best_architecture` generates a a variety of architectures and hyperparameters, and returns the best performing model on a subset of the data. The following two types of architectures are possible (for more information, see the Technical documentation):
 
 **CNN**: `[Conv - Relu]*N - Dense - Relu - Dense - Relu - Softmax`
 
 **DeepConvLSTM**: `[Conv - Relu]*N - [LSTM]*M - Dropout - TimeDistributedDense - Softmax - TakeLast`
 
-The hyperparameters that the function will generate and optimize are the following:
+The hyperparameters to be optimized are the following:
 * learning rate
 * regularization rate
 * model_type: _CNN_ or _DeepConvLSTM_
@@ -31,13 +31,22 @@ You have the possibility to influence the behavior of the function with the argu
 * **number_of_models**: the number of models that should be generated and tested
 * **nr_epochs**: The models are tested after only a small number of epochs, to limit the time. Setting this number higher will give a better estimate of the performance of the model, but it will take longer
 * **model_type** Specifies which type of model ('CNN' or 'DeepConvLSTM') to generate. With default value None it will generate both CNN and DeepConvLSTM models. 
-* Ranges for all of the hyperparameters: The hyperparameters (as described above) are sampled from a uniform or log-uniform distribution. The boundaries of these distributions can be set.
+* Ranges for all of the hyperparameters: The hyperparameters (as described above) are sampled from a uniform or log-uniform distribution. The boundaries of these distributions can be set, and are defined by the following arguments:
+ * **low_lr** and **high_lr**: learning rate will be sampled from a log-uniform distribution between `10**(-low_lr)` and `10**(-high_lr)`
+ * **low_reg** and **high_reg**: regularization rate will be sampled from a log-uniform distribution between `10**(-low_reg)` and `10**(-high_reg)`
+ * **min_layers** and **max_layers**: range for number of Conv layers in CNN model
+ * **min_filters** and **max_filters**: range for number of filters per Conv layer in CNN model
+ * **min_fc_nodes** and **max_fc_nodes**: range for number of hidden nodes per Dense layer in CNN model
+ * **min_conv_layers** and **max_conv_layers**: range for number of Conv layers in DeepConvLSTM model
+ * **min_conv_filters** and **max_conv_filters**: range for number of filters per Conv layer in DeepConvLSTM model
+ * **min_lstm_layers** and **max_lstm_layers**: range for number of Conv layers in DeepConvLSTM model
+ * **min_lstm_dims** and **max_lstm_dims**: range for number of hidden nodes per LSTM layer in DeepConvLSTM model
 
 
 ## FAQ
-### None of the models that are tested in FindBestArchitecture perform better than random
-There are several things that you could try:
-* More models: you should try enough models to cover a large enough part of the hyperparameter space
+### None of the models that are tested in findBestArchitecture perform satisfactory
+Note that the function findBestArchitecture doesn't give you a fully trained model yet: it still needs to be trained on the complete dataset with sufficient iterations. However, if none of the models in findBestArchitecture have a better accuracy than a random model, it might be worth trying one of the following things:
+* Train more models: the number of models tested needs to be sufficient to cover a large enough part of the hyperparameter space
 * More epochs: it could be that the model needs more epochs to learn (for example when the learning rate is small). Sometimes this is visible from the learning curve plot
-* Larger subset size: it could be that the subset of the train data is too small to 
+* Larger subset size: it could be that the subset of the train data is too small to contain enough information for learning
 * Extend hyperparameter range
