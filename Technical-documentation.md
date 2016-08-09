@@ -4,7 +4,7 @@ This page describes the technical implementation of mcfly and the choices that h
 Mcfly performs a random search over the hyper parameter space (see the section in the user manual about which hyperparameters are tuned).
 We chose to implement random search, because it's simple and fairly effective.
 We considered some alternatives:
-* Bayesian optimization with Gaussian processes, such as [spearmint](https://github.com/HIPS/Spearmint): is not usable for a mix of discrete (e.g. number of layers) and continious hyperparameters
+* Bayesian optimization with Gaussian processes, such as [spearmint](https://github.com/HIPS/Spearmint): is not usable for a mix of discrete (e.g. number of layers) and continuous hyperparameters
 * Tree of Parzen Estimator (TPE, implemented in [hyperopt](http://hyperopt.github.io/hyperopt/) ) is a Bayesian optimization method that can be used for discrete and conditional hyperparameters. Unfortunately, hyperopt is not actively maintained and the latest release is not python 3 compatible. (NB: the package [hyperas](https://github.com/maxpumperla/hyperas) provides a wrapper around hyperopt, specifically for Keras)
 * [SMAC](http://www.cs.ubc.ca/labs/beta/Projects/SMAC/) is a hyperparameter optimization method that uses Random Forests to sample the new distribution. We don't use SMAC because the python package depends on a Java program (for which we can't find the source code).
 
@@ -22,7 +22,7 @@ There are two types of architectures that are available in mcfly: _CNN_ and _Dee
 ### CNN
 The model type _CNN_ is a 'regular' Convolutional Neural Network, with N convolutional layers with Relu activation and one hidden dense layer. So the architecture looks like:
 
-`[Conv - Relu]*N  - Dense - Relu - Dense - Relu - Softmax`
+`Batchnorm - [Conv - Batchnorm - Relu]*N  - Dense - Relu - Dense - Batchnorm - Softmax`
  
 The number of Conv layers, as well as the number of filters in each Conv layer and the number of neurons in the hidden Dense layer are hyperparameters of this model.
 We decided not to add Pool layers because reducing the spatial size of the sequence is usually not necessary if you have enough convolutional layers.
@@ -31,7 +31,7 @@ We decided not to add Pool layers because reducing the spatial size of the seque
 The architecture of the model type _DeepConvLSTM_ is based on the paper: [Ordóñez et al. (2016)](http://www.mdpi.com/1424-8220/16/1/115/html).
 The architecture looks like this:
 
-`[Conv - Relu]*N - [LSTM]*M - Dropout - TimeDistributedDense - Softmax - TakeLast`
+`Batchnorm - [Conv - Relu]*N - [LSTM]*M - Dropout - TimeDistributedDense - Softmax - TakeLast`
 
 The Softmax layer outputs a sequence of predictions, so we need a final TakeLast layer (not part of Keras) to pick the last element from the sequence as a final prediction.
 In contrast to the CNN model, the convolutional layers in the DeepConvLSTM model are applied per channel, and only connected in the first LSTM layer.
