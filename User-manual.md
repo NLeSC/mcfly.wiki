@@ -3,6 +3,7 @@ On this page, we describe what you should know when you use mcfly. This manual s
 Some recommended reading to make you familiar with deep learning:
 <TODO>
 http://scarlet.stanford.edu/teach/index.php/An_Introduction_to_Convolutional_Neural_Networks
+
 Or follow a complete course on deep learning:
 http://cs231n.stanford.edu/
 
