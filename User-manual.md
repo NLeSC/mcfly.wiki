@@ -30,7 +30,7 @@ The hyperparameters to be optimized are the following:
  * for each LSTM layer: number of hidden nodes
 
 
-You have the possibility to influence the behavior of the function with the arguments that you give to it. These are the options (see also the documentation of `modelgen.generate_models`):
+We designed mcfly to have sensible default values and ranges for each parameter. However, you have the possibility to influence the behavior of the function with the arguments that you give to it to try other values. These are the options (see also the documentation of `modelgen.generate_models`):
 * **number_of_models**: the number of models that should be generated and tested
 * **nr_epochs**: The models are tested after only a small number of epochs, to limit the time. Setting this number higher will give a better estimate of the performance of the model, but it will take longer
 * **model_type** Specifies which type of model ('CNN' or 'DeepConvLSTM') to generate. With default value None it will generate both CNN and DeepConvLSTM models. 
