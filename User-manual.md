@@ -51,6 +51,17 @@ We designed mcfly to have sensible default values and ranges for each setting. H
  * **deepconvlstm_min_lstm_dims** and **deepconvlstm_max_lstm_dims**: range for number of hidden nodes per LSTM layer in DeepConvLSTM model
 
 
+# Visualize the training process
+To gain more insight in the training process of the models and the influence of the hyperparameters, you can explore the visualization. 
+
+1. Save the model results, by defining `outputpath` in `find_best_architecture`.
+
+2. Start an python webserver (see [README](https://github.com/NLeSC/mcfly/blob/master/README.md) ) and navigate to `plots.html` in your browser.
+
+3. Open the json file generated in step 1.
+
+In this visualization, the accuracy on the train and validation sets are plotted for all models. You can filter the graphs by selecting specific models, or filter on hyperparameter values.
+
 ## FAQ
 ### None of the models that are tested in findBestArchitecture perform satisfactory
 Note that the function findBestArchitecture doesn't give you a fully trained model yet: it still needs to be trained on the complete dataset with sufficient iterations. However, if none of the models in findBestArchitecture have a better accuracy than a random model, it might be worth trying one of the following things:
