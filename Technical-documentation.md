@@ -1,3 +1,6 @@
+<p align="right">
+  <img src="https://github.com/NLeSC/mcfly/blob/master/mcflylogo.png" width="200"/>
+</p>
 This page describes the technical implementation of mcfly and the choices that have been made. 
 
 ## Hyperparameter search
