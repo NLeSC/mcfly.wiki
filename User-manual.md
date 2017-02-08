@@ -1,3 +1,6 @@
+<p align="right">
+  <img src="https://github.com/NLeSC/mcfly/blob/master/mcflylogo.png" width="200"/>
+</p>
 On this page, we describe what you should know when you use mcfly. This manual should be understandable without too much knowledge of deep learning, although it expects familiarity with the concepts of dense hidden layers, convolutional layers and recurrent layers. However, if mcfly doesn't give you a satisfactory model, a deeper knowledge of deep learning really helps in debugging the models.
 
 We provide a quick description for the layers used in mcfly.
