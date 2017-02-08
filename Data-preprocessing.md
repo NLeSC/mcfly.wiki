@@ -1,3 +1,6 @@
+<p align="right">
+  <img src="https://github.com/NLeSC/mcfly/blob/master/mcflylogo.png" width="200"/>
+</p>
 The input for the mcfly functions is data that is already preprocessed to be handled for deep learning module Keras. On this page, we describe what data format is expected and what to think about when preprocessing.
 
 # Eligible data sets
