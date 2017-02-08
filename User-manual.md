@@ -56,7 +56,7 @@ To gain more insight in the training process of the models and the influence of 
 
 1. Save the model results, by defining `outputpath` in `find_best_architecture`.
 
-2. Start an python webserver (see [README](https://github.com/NLeSC/mcfly/blob/master/README.md) ) and navigate to `plots.html` in your browser.
+2. Start an python webserver (see [README](https://github.com/NLeSC/mcfly/blob/master/README.md) ) and navigate to the visualization page in your browser.
 
 3. Open the json file generated in step 1.
 
