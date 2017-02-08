@@ -1,4 +1,6 @@
-![](https://github.com/NLeSC/mcfly/blob/master/mcflylogo.png)
+<p align="left">
+  <img src="mcflylogo.png" width="200"/>
+</p>
 Welcome to the mcfly wiki page!
 
 The goal of mcfly is to ease using deep learning technology for time series classification. The advantages of deep learning algorithms is that it can handle raw data directly with no need to compute signal features, it does not require a expert domain knowledge about the data, and it has been shown to be competitive with conventional machine learning techniques. As an example, you can apply mcfly on ,accelerometer data for activity classification, as shown in [the tutorial](https://github.com/NLeSC/mcfly/tree/master/notebooks/tutorial).
